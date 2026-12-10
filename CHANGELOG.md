@@ -1,3 +1,6 @@
+### 6.5.5
+- [PR 96](https://github.com/shamblett/cbor/pull/96)
+
 ### 6.5.4
 - [PR 95](https://github.com/shamblett/cbor/pull/95)
 

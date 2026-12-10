@@ -5,19 +5,19 @@ DocumentName: cbor
 DocumentNamespace: https://pub.dev/packages/cbor
 LicenseListVersion: 3.8
 Creator: Tool: https://pub.dev/packages/sbom
-Created: 2026-11-27T09:44:14Z
+Created: 2026-12-10T09:25:17Z
 CreatorComment: <text>Please refer to the AUTHORS file for contributor/creation details</text>
 
 
 PackageName: cbor
 SPDXID: SPDXRef-Package-cbor
-PackageVersion: 6.5.4
+PackageVersion: 6.5.5
 PackageFileName: cbor
 PackageSupplier: NOASSERTION
 PackageOriginator: NOASSERTION
 PackageDownloadLocation: https://pub.dev/packages/cbor
 FilesAnalyzed: true
-PackageVerificationCode: a067653fa3adad773d0e027c820598e5ef791924
+PackageVerificationCode: cd0fff4852791831c79a5d0a20048074e23db147
 PackageHomePage: https://pub.dev/packages/cbor
 PackageLicenseConcluded: MIT
 PackageLicenseInfoFromFiles: NOASSERTION
@@ -47,7 +47,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/codec.dart
 SPDXID: SPDXRef-codec-2
 FileType: SOURCE
-FileChecksum: SHA1: 3a3acb7b56bc62ac0489de4abe838c2e728a4171
+FileChecksum: SHA1: 7c7488c35b62d3fb6cd6f2cc884206c513c834c5
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -56,7 +56,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/constants.dart
 SPDXID: SPDXRef-constants-3
 FileType: SOURCE
-FileChecksum: SHA1: 7c7488c35b62d3fb6cd6f2cc884206c513c834c5
+FileChecksum: SHA1: a57beb844e67c733eb8f89ca1603f7abb9c10eab
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -65,7 +65,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/decoder/decoder.dart
 SPDXID: SPDXRef-decoder-4
 FileType: SOURCE
-FileChecksum: SHA1: 63927a8e800e693c10244cbff7338114aa9e1f59
+FileChecksum: SHA1: 59528abc0b90eaed9978f8c6a7cb35d431485bdd
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -74,7 +74,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/decoder/pretty_print.dart
 SPDXID: SPDXRef-pretty-print-5
 FileType: SOURCE
-FileChecksum: SHA1: 4da64ff413c84398f1001cb22df5194975a22c28
+FileChecksum: SHA1: ee3884ea8abb1f0c51eaa4616d2bb5d829912391
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -290,7 +290,7 @@ FileCopyrightText: NOASSERTION
 FileName: pubspec.yaml
 SPDXID: SPDXRef-pubspec-29
 FileType: TEXT
-FileChecksum: SHA1: f9c1c0cc51ddf2c50b2ce1836a23259476bacccb
+FileChecksum: SHA1: 369285b1a4d15a7961502cc27158bc99c1e048c9
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
