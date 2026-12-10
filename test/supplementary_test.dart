@@ -238,6 +238,36 @@ void main() {
       expect(() => cbor.decode([0x44, 0x01, 0x02, 0x03]), throwsException);
     });
 
+    test('Premature termination after a complete item', () {
+      // 1, then each of these items cut short.
+      final truncated = [
+        [0x19, 0x01], // uint with 1 of its 2 bytes
+        [0x44, 0x01, 0x02, 0x03], // byte string with 3 of its 4 bytes
+        [0x82, 0x01], // array with 1 of its 2 items
+        [0xbf, 0x01, 0x02], // indefinite map with no break
+        [0xc0], // tag with no content
+      ];
+      for (final item in truncated) {
+        expect(
+          () => cbor.decode([0x01, ...item]),
+          throwsA(isA<CborMalformedException>()),
+          reason: '$item',
+        );
+      }
+    });
+
+    test('Premature termination of a stream', () async {
+      // 1, then an array with 1 of its 2 items.
+      final stream = Stream.value([0x01, 0x82, 0x01]).transform(cbor.decoder);
+      await expectLater(
+        stream,
+        emitsInOrder([
+          CborSmallInt(1),
+          emitsError(isA<CborMalformedException>()),
+        ]),
+      );
+    });
+
     test('Cyclic reference', () {
       final list = CborList([]);
       list.add(list);
