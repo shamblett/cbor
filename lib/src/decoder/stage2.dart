@@ -51,6 +51,10 @@ class RawSinkTagged implements Sink<RawValue> {
 
   @override
   void close() {
+    if (_tags.isNotEmpty) {
+      throw CborMalformedException('Unexpected end of input');
+    }
+
     sink.close();
   }
 

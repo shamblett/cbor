@@ -126,6 +126,10 @@ class CborSink implements Sink<RawValueTagged> {
 
   @override
   void close() {
+    if (_next != null) {
+      throw CborMalformedException('Unexpected end of input');
+    }
+
     _sink.close();
   }
 }
