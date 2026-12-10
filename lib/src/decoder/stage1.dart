@@ -204,6 +204,13 @@ class RawSink extends ByteConversionSinkBase {
 
   @override
   void close() {
+    if (_next != null || _reader.length > 0) {
+      throw CborMalformedException(
+        'Unexpected end of input',
+        _reader.offset + _reader.length,
+      );
+    }
+
     _sink.close();
   }
 }
