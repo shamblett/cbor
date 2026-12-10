@@ -7,7 +7,8 @@
 
 /// An exception raised when decoding.
 class CborMalformedException extends FormatException {
-  const CborMalformedException(super.message, [int? super.offset]);
+  const CborMalformedException(String message, [int? offset])
+    : super(message, null, offset);
 
   @override
   String toString() {

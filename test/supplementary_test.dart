@@ -268,6 +268,23 @@ void main() {
       );
     });
 
+    test('Malformed input offset', () {
+      // 1, then a reserved additional info value at offset 1.
+      expect(
+        () => cbor.decode([0x01, 0x1c]),
+        throwsA(
+          isA<CborMalformedException>()
+              .having((e) => e.offset, 'offset', 1)
+              .having((e) => e.source, 'source', isNull)
+              .having(
+                (e) => e.toString(),
+                'toString',
+                'Malformed CBOR at 1: Invalid CBOR additional info',
+              ),
+        ),
+      );
+    });
+
     test('Cyclic reference', () {
       final list = CborList([]);
       list.add(list);
