@@ -5,19 +5,19 @@ DocumentName: cbor
 DocumentNamespace: https://pub.dev/packages/cbor
 LicenseListVersion: 3.8
 Creator: Tool: https://pub.dev/packages/sbom
-Created: 2026-12-10T09:25:17Z
+Created: 2026-12-18T09:16:22Z
 CreatorComment: <text>Please refer to the AUTHORS file for contributor/creation details</text>
 
 
 PackageName: cbor
 SPDXID: SPDXRef-Package-cbor
-PackageVersion: 6.5.5
+PackageVersion: 6.5.6
 PackageFileName: cbor
 PackageSupplier: NOASSERTION
 PackageOriginator: NOASSERTION
 PackageDownloadLocation: https://pub.dev/packages/cbor
 FilesAnalyzed: true
-PackageVerificationCode: cd0fff4852791831c79a5d0a20048074e23db147
+PackageVerificationCode: 43f8c6b2864699be9a735de721e2c1b02973474e
 PackageHomePage: https://pub.dev/packages/cbor
 PackageLicenseConcluded: MIT
 PackageLicenseInfoFromFiles: NOASSERTION
@@ -245,7 +245,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/value/multi_dimensional_array.dart
 SPDXID: SPDXRef-multi-dimensional-array-24
 FileType: SOURCE
-FileChecksum: SHA1: 23a83ef827b0584f46b82d1147fa7f0eddf5a930
+FileChecksum: SHA1: ed877ffeda48120e0196ba4afdbefe1838511fdf
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -254,7 +254,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/value/simple_value.dart
 SPDXID: SPDXRef-simple-value-25
 FileType: SOURCE
-FileChecksum: SHA1: ed877ffeda48120e0196ba4afdbefe1838511fdf
+FileChecksum: SHA1: 599727bea57dcd0aba432244e0d6d1722e19379d
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -263,7 +263,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/value/string.dart
 SPDXID: SPDXRef-string-26
 FileType: SOURCE
-FileChecksum: SHA1: 599727bea57dcd0aba432244e0d6d1722e19379d
+FileChecksum: SHA1: 71c0cf2f95954e831c49cb5f5fb0f59a1fc76916
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -290,7 +290,7 @@ FileCopyrightText: NOASSERTION
 FileName: pubspec.yaml
 SPDXID: SPDXRef-pubspec-29
 FileType: TEXT
-FileChecksum: SHA1: 369285b1a4d15a7961502cc27158bc99c1e048c9
+FileChecksum: SHA1: a295bcbf194d182b9d27572324247b5e8fcc54eb
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
