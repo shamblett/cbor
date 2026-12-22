@@ -38,6 +38,13 @@ class RawSinkTagged implements Sink<RawValue> {
 
       _tags.add(data.header.arg.toInt());
     } else {
+      // A tag needs a data item as its content, and a break is not one.
+      if (_tags.isNotEmpty &&
+          data.header.majorType == CborMajorType.simpleFloat &&
+          data.header.additionalInfo == CborAdditionalInfo.breakStop) {
+        throw CborMalformedException('Unexpected break', data.start);
+      }
+
       sink.add(
         RawValueTagged(
           data.header,
