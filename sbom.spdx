@@ -5,19 +5,19 @@ DocumentName: cbor
 DocumentNamespace: https://pub.dev/packages/cbor
 LicenseListVersion: 3.8
 Creator: Tool: https://pub.dev/packages/sbom
-Created: 2026-12-18T09:16:22Z
+Created: 2026-12-23T09:35:26Z
 CreatorComment: <text>Please refer to the AUTHORS file for contributor/creation details</text>
 
 
 PackageName: cbor
 SPDXID: SPDXRef-Package-cbor
-PackageVersion: 6.5.6
+PackageVersion: 6.5.7
 PackageFileName: cbor
 PackageSupplier: NOASSERTION
 PackageOriginator: NOASSERTION
 PackageDownloadLocation: https://pub.dev/packages/cbor
 FilesAnalyzed: true
-PackageVerificationCode: 43f8c6b2864699be9a735de721e2c1b02973474e
+PackageVerificationCode: 5107bbc95a55e39847c383038dda477b64fa933f
 PackageHomePage: https://pub.dev/packages/cbor
 PackageLicenseConcluded: MIT
 PackageLicenseInfoFromFiles: NOASSERTION
@@ -65,7 +65,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/decoder/decoder.dart
 SPDXID: SPDXRef-decoder-4
 FileType: SOURCE
-FileChecksum: SHA1: 59528abc0b90eaed9978f8c6a7cb35d431485bdd
+FileChecksum: SHA1: 64d792beecdfe3de70a5a93fce083ce982c4f3e0
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -74,7 +74,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/decoder/pretty_print.dart
 SPDXID: SPDXRef-pretty-print-5
 FileType: SOURCE
-FileChecksum: SHA1: ee3884ea8abb1f0c51eaa4616d2bb5d829912391
+FileChecksum: SHA1: 1acd89ddd7bbcc1de3093e44c594c6c1891ad994
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -290,7 +290,7 @@ FileCopyrightText: NOASSERTION
 FileName: pubspec.yaml
 SPDXID: SPDXRef-pubspec-29
 FileType: TEXT
-FileChecksum: SHA1: a295bcbf194d182b9d27572324247b5e8fcc54eb
+FileChecksum: SHA1: d1baae56ed8496503f25e826416a851ece0b76df
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION

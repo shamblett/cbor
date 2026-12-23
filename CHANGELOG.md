@@ -1,3 +1,6 @@
+### 6.5.7
+- [Issue 99](https://github.com/shamblett/cbor/issues/99)
+
 ### 6.5.6
 - [PR 98](https://github.com/shamblett/cbor/pull/98)
 
