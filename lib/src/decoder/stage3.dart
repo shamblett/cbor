@@ -521,14 +521,14 @@ class _IndefiniteLengthByteBuilder extends _Builder {
       if (value is Break) {
         isDone = true;
         return;
-      } else if (value is CborBytes) {
+      } else if (value is CborBytes && value.tags.isEmpty) {
         bytes.add(value.bytes);
         return;
       }
     }
 
     throw CborMalformedException(
-      'An indefinite byte string must only contain byte strings.',
+      'An indefinite byte string must only contain untagged byte strings.',
       raw.offset,
     );
   }
@@ -555,14 +555,14 @@ class _IndefiniteLengthStringBuilder extends _Builder {
       if (value is Break) {
         isDone = true;
         return;
-      } else if (value is CborString) {
+      } else if (value is CborString && value.tags.isEmpty) {
         bytes.add(value.utf8Bytes);
         return;
       }
     }
 
     throw CborMalformedException(
-      'An indefinite string must only contain strings.',
+      'An indefinite string must only contain untagged strings.',
       raw.offset,
     );
   }
