@@ -285,6 +285,62 @@ void main() {
       );
     });
 
+    test('Tag with a break as its content', () {
+      // Each input, and the offset of the bad break.
+      final malformed = {
+        [0x9f, 0xc0, 0xff]: 2, // indefinite array
+        [0x9f, 0x01, 0xc0, 0xff]: 3, // indefinite array after an item
+        [0x9f, 0xc0, 0xc1, 0xff]: 3, // two tags
+        [0xbf, 0xc0, 0xff]: 2, // indefinite map
+        [0xbf, 0x01, 0xc0, 0xff]: 3, // indefinite map in place of a value
+        [0xbf, 0x01, 0x02, 0xc0, 0xff]: 4, // indefinite map after an entry
+        [0x5f, 0xc0, 0xff]: 2, // indefinite byte string
+        [0x7f, 0xc0, 0xff]: 2, // indefinite text string
+        [0x82, 0x9f, 0xc0, 0xff, 0x01]: 3, // nested indefinite array
+        [0xc0, 0xff]: 1, // top level
+      };
+      malformed.forEach((input, offset) {
+        expect(
+          () => cbor.decode(input),
+          throwsA(
+            isA<CborMalformedException>()
+                .having((e) => e.offset, 'offset', offset)
+                .having((e) => e.message, 'message', 'Unexpected break'),
+          ),
+          reason: '$input',
+        );
+      });
+    });
+
+    test('Tagged chunk in an indefinite length string', () {
+      final malformed = [
+        [0x5f, 0xc0, 0x41, 0x00, 0xff], // byte string
+        [0x5f, 0x41, 0x00, 0xc0, 0x41, 0x00, 0xff], // second chunk
+        [0x7f, 0xc0, 0x61, 0x61, 0xff], // text string
+      ];
+      for (final input in malformed) {
+        expect(
+          () => cbor.decode(input),
+          throwsA(
+            isA<CborMalformedException>().having((e) => e.offset, 'offset', 0),
+          ),
+          reason: '$input',
+        );
+      }
+    });
+
+    test('Tagged items in indefinite length items', () {
+      final wellFormed = [
+        [0x9f, 0xc1, 0x01, 0xff], // tagged array item
+        [0xbf, 0x01, 0xc1, 0x02, 0xff], // tagged map value
+        [0x9f, 0xd8, 0x64, 0x9f, 0xff, 0xff], // tagged empty array
+        [0xd8, 0x64, 0x5f, 0x41, 0x00, 0xff], // tag on the whole string
+      ];
+      for (final input in wellFormed) {
+        expect(cbor.encode(cbor.decode(input)), input, reason: '$input');
+      }
+    });
+
     test('Cyclic reference', () {
       final list = CborList([]);
       list.add(list);
