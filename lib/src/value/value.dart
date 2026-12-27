@@ -160,10 +160,10 @@ abstract class CborValue {
     } else if (object is DateTime) {
       if (!dateTimeEpoch) {
         return CborDateTimeString(object);
-      } else if (object.millisecondsSinceEpoch % CborConstants.milliseconds == 0) {
+      } else if (object.microsecond == 0 && object.millisecondsSinceEpoch % CborConstants.milliseconds == 0) {
         return CborDateTimeInt.fromSecondsSinceEpoch(object.millisecondsSinceEpoch ~/ CborConstants.milliseconds);
       } else {
-        return CborDateTimeFloat.fromSecondsSinceEpoch(object.millisecondsSinceEpoch / CborConstants.milliseconds);
+        return CborDateTimeFloat(object);
       }
     } else if (object is Uri) {
       return CborUri(object);
