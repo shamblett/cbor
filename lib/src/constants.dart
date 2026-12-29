@@ -22,6 +22,7 @@ class CborConstants {
   static const maxYear = 9999;
   static const seconds = 60;
   static const milliseconds = 1000;
+  static const microseconds = 1000000;
   static const jsonBitLength = 53;
 
   // Bitfields, padding, indents and ranges

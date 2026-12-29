@@ -200,7 +200,11 @@ class _CborDateTimeFloatImpl extends _CborFloatImpl
   _CborDateTimeFloatImpl(
     DateTime value, {
     super.tags = const [CborTag.epochDateTime],
-  }) : super(value.millisecondsSinceEpoch / CborConstants.milliseconds);
+  }) : super(
+         value.microsecond == 0
+             ? value.millisecondsSinceEpoch / CborConstants.milliseconds
+             : value.microsecondsSinceEpoch / CborConstants.microseconds,
+       );
 
   @override
   Object? toObjectInternal(Set<Object> cyclicCheck, ToObjectOptions o) {
@@ -209,6 +213,17 @@ class _CborDateTimeFloatImpl extends _CborFloatImpl
 
   @override
   DateTime toDateTime() {
+    // At magnitudes of 2^33 seconds a double cannot resolve microseconds.
+    if (value.abs() < 8589934592) {
+      // Scaling the whole timestamp can round the fraction twice.
+      final seconds = value.truncate();
+      final micros = ((value - seconds) * CborConstants.microseconds).round();
+      return DateTime.fromMicrosecondsSinceEpoch(
+        seconds * CborConstants.microseconds + micros,
+        isUtc: true,
+      );
+    }
+
     return DateTime.fromMillisecondsSinceEpoch(
       (value * 1000).round(),
       isUtc: true,

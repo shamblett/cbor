@@ -79,6 +79,58 @@ void main() {
       }
     });
 
+    test('Epoch date times preserve microseconds', () {
+      for (final fraction in [0, 1, 500, 927, 1000, 195927, 999999]) {
+        for (final year in [1905, 1969, 2026, 2241]) {
+          final value = DateTime.utc(year, 11, 1, 19, 1, 0, 0, fraction);
+          final decoded = cborDecode(
+            cborEncode(CborValue(value, dateTimeEpoch: true)),
+          );
+
+          expect(
+            decoded,
+            fraction == 0 ? isA<CborDateTimeInt>() : isA<CborDateTimeFloat>(),
+          );
+          expect(decoded.toObject(), value);
+          expect(CborDateTimeFloat(value).toDateTime(), value);
+        }
+      }
+    });
+
+    test('Epoch fractions round only once near 2^32 seconds', () {
+      for (final sign in [-1, 1]) {
+        for (final us in [
+          4294967296001000,
+          4294967296000011,
+          8589934591999999,
+        ]) {
+          final value = DateTime.fromMicrosecondsSinceEpoch(
+            sign * us,
+            isUtc: true,
+          );
+          final encoded = cborEncode(CborValue(value, dateTimeEpoch: true));
+
+          expect(cborDecode(encoded).toObject(), value);
+        }
+      }
+    });
+
+    test('Late epoch dates keep their millisecond encoding', () {
+      final value = DateTime.utc(5000, 1, 1, 0, 0, 0, 1);
+      final expected = CborDateTimeFloat.fromSecondsSinceEpoch(
+        value.millisecondsSinceEpoch / 1000,
+      );
+      final encoded = cborEncode(CborValue(value, dateTimeEpoch: true));
+
+      expect(encoded, cborEncode(expected));
+      expect(cborEncode(CborDateTimeFloat(value)), encoded);
+      expect(cborDecode(encoded).toObject(), value);
+      expect(
+        CborValue(DateTime.utc(5000), dateTimeEpoch: true),
+        isA<CborDateTimeInt>(),
+      );
+    });
+
     test('With timezone', () {
       expect(
         CborDateTimeString(
