@@ -5,19 +5,19 @@ DocumentName: cbor
 DocumentNamespace: https://pub.dev/packages/cbor
 LicenseListVersion: 3.8
 Creator: Tool: https://pub.dev/packages/sbom
-Created: 2026-12-29T10:49:39Z
+Created: 2026-12-31T17:22:47Z
 CreatorComment: <text>Please refer to the AUTHORS file for contributor/creation details</text>
 
 
 PackageName: cbor
 SPDXID: SPDXRef-Package-cbor
-PackageVersion: 6.5.8
+PackageVersion: 6.5.9
 PackageFileName: cbor
 PackageSupplier: NOASSERTION
 PackageOriginator: NOASSERTION
 PackageDownloadLocation: https://pub.dev/packages/cbor
 FilesAnalyzed: true
-PackageVerificationCode: d1aa2df8e15c50e75829f131064d00573d225ca5
+PackageVerificationCode: 4c9d2ad1badc7b0d93c3484ab6829f0dda175b07
 PackageHomePage: https://pub.dev/packages/cbor
 PackageLicenseConcluded: MIT
 PackageLicenseInfoFromFiles: NOASSERTION
@@ -74,7 +74,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/decoder/pretty_print.dart
 SPDXID: SPDXRef-pretty-print-5
 FileType: SOURCE
-FileChecksum: SHA1: 1acd89ddd7bbcc1de3093e44c594c6c1891ad994
+FileChecksum: SHA1: c637949bab61c3379eb51891e9f2f92b4e189623
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -164,7 +164,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/utils/arg.dart
 SPDXID: SPDXRef-arg-15
 FileType: SOURCE
-FileChecksum: SHA1: ded5dbf164623af848707a4a7049b6e5ca8e29ac
+FileChecksum: SHA1: 0836ac78fe25ed59c59b908e9fe3bea75da8fb93
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -173,7 +173,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/utils/float_utils.dart
 SPDXID: SPDXRef-float-utils-16
 FileType: SOURCE
-FileChecksum: SHA1: 1807d153a86536ec4760900d965ad7070e0359b7
+FileChecksum: SHA1: 1ce813f7fb14dd378ded58af9dc35958b7cc0f4f
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -182,7 +182,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/utils/utils.dart
 SPDXID: SPDXRef-utils-17
 FileType: SOURCE
-FileChecksum: SHA1: 442e458ab8dd95806bf3a53c3a2ed7d3ceeba54a
+FileChecksum: SHA1: ded5dbf164623af848707a4a7049b6e5ca8e29ac
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -191,7 +191,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/value/bytes.dart
 SPDXID: SPDXRef-bytes-18
 FileType: SOURCE
-FileChecksum: SHA1: 048c8872a67240f45c2b27b3b18ff1725d73403d
+FileChecksum: SHA1: 442e458ab8dd95806bf3a53c3a2ed7d3ceeba54a
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -200,7 +200,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/value/double.dart
 SPDXID: SPDXRef-double-19
 FileType: SOURCE
-FileChecksum: SHA1: 0836ac78fe25ed59c59b908e9fe3bea75da8fb93
+FileChecksum: SHA1: 1807d153a86536ec4760900d965ad7070e0359b7
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -209,7 +209,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/value/int.dart
 SPDXID: SPDXRef-int-20
 FileType: SOURCE
-FileChecksum: SHA1: 1ce813f7fb14dd378ded58af9dc35958b7cc0f4f
+FileChecksum: SHA1: 048c8872a67240f45c2b27b3b18ff1725d73403d
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -236,7 +236,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/value/map.dart
 SPDXID: SPDXRef-map-23
 FileType: SOURCE
-FileChecksum: SHA1: ed877ffeda48120e0196ba4afdbefe1838511fdf
+FileChecksum: SHA1: b2a5a40c01e35948037cafb7f22993518f8136a4
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -245,7 +245,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/value/multi_dimensional_array.dart
 SPDXID: SPDXRef-multi-dimensional-array-24
 FileType: SOURCE
-FileChecksum: SHA1: 599727bea57dcd0aba432244e0d6d1722e19379d
+FileChecksum: SHA1: 71c0cf2f95954e831c49cb5f5fb0f59a1fc76916
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -254,7 +254,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/value/simple_value.dart
 SPDXID: SPDXRef-simple-value-25
 FileType: SOURCE
-FileChecksum: SHA1: 71c0cf2f95954e831c49cb5f5fb0f59a1fc76916
+FileChecksum: SHA1: ed877ffeda48120e0196ba4afdbefe1838511fdf
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -263,7 +263,7 @@ FileCopyrightText: NOASSERTION
 FileName: lib/src/value/string.dart
 SPDXID: SPDXRef-string-26
 FileType: SOURCE
-FileChecksum: SHA1: b2a5a40c01e35948037cafb7f22993518f8136a4
+FileChecksum: SHA1: 599727bea57dcd0aba432244e0d6d1722e19379d
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -290,7 +290,7 @@ FileCopyrightText: NOASSERTION
 FileName: pubspec.yaml
 SPDXID: SPDXRef-pubspec-29
 FileType: TEXT
-FileChecksum: SHA1: dd7864a6c5a68ac59030edc51addbe806b4ac4a2
+FileChecksum: SHA1: e8b64e6d2e69f16c2097a22eba74bf31a5782ea3
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION

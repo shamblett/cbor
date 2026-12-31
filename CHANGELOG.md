@@ -1,3 +1,6 @@
+### 6.5.9
+- [PR 104](https://github.com/shamblett/cbor/pull/104)
+
 ### 6.5.8
 - [PR 102](https://github.com/shamblett/cbor/pull/102)
 
