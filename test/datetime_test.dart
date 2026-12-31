@@ -4,6 +4,7 @@
  * Date   : 04/01/2022
  * Copyright :  S.Hamblett
  */
+import 'package:convert/convert.dart';
 
 import 'package:cbor/cbor.dart';
 import 'package:cbor/simple.dart' as simple;
@@ -129,6 +130,18 @@ void main() {
         CborValue(DateTime.utc(5000), dateTimeEpoch: true),
         isA<CborDateTimeInt>(),
       );
+    });
+
+    test('An epoch date time outside the int range keeps its value', () {
+      for (final (encoded, value) in [
+        ('c11bffffffffffffffff', BigInt.parse('18446744073709551615')),
+        ('c13bffffffffffffffff', BigInt.parse('-18446744073709551616')),
+      ]) {
+        final decoded = cbor.decode(hex.decode(encoded));
+        expect((decoded as CborInt).toBigInt(), value);
+        expect(decoded.tags, [CborTag.epochDateTime]);
+        expect(hex.encode(cbor.encode(decoded)), encoded);
+      }
     });
 
     test('With timezone', () {
