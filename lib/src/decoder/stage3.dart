@@ -240,7 +240,8 @@ CborInt _createInt(RawValueTagged raw) {
     data = ~data;
   }
 
-  if (raw.tags.lastWhereOrNull(isHintSubtype) == CborTag.epochDateTime) {
+  if (raw.tags.lastWhereOrNull(isHintSubtype) == CborTag.epochDateTime &&
+      (data.isValidInt || data.toBigInt().isValidInt)) {
     return CborDateTimeInt.fromSecondsSinceEpoch(data.toInt(), tags: raw.tags);
   } else if (data.isValidInt) {
     return CborSmallInt(data.toInt(), tags: raw.tags);
